@@ -1,7 +1,8 @@
 """Midnight Pantry Rescue Recipe Cards entry.
 
-Writes one 914-character recipe card to /output/entry.txt.
-Stdlib only; no network, no input.
+Writes one 914-character recipe card to /output/entry.txt: a sardine-tomato
+pasta built entirely from cupboard staples, with exact ratios, a five-step
+method and one pro tip. Stdlib only; no network, no input.
 """
 import os
 
@@ -9,6 +10,8 @@ CARD = 'Midnight Sardine-Tomato Pasta — 1 pan, 12 min, serves 1\nYou need: 90g
 
 
 def main() -> None:
+    """Write the recipe card (914 chars, inside the 600-950 band)."""
+    assert 600 <= len(CARD) <= 950, len(CARD)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(CARD + "\n")
